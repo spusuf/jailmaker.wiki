@@ -20,7 +20,13 @@ Switch to user
 While logged in as root run `passwd`
 
 # Common tweaks
-Update repository list `sudo apt update`
-Install common services `sudo apt install nano wget curl git`
-Set Static IP, see `Networking`
+Update repository list 
+`sudo apt update`
+
+Install common services 
+`sudo apt install nano wget curl git`
+
+Set Static IP, see 
+`Networking`
+
 
