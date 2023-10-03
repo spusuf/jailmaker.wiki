@@ -34,6 +34,6 @@ Set Static IP, see
 
 Install Docker
 ```
-apt install curl && cd /tmp && curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh
+apt install curl && cd /tmp && curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh && cd ~ && docker
 ```
 
