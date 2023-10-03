@@ -1,12 +1,11 @@
-# Network
-## Host Passthrough (Default network configuration)
+# Host Passthrough (Default network configuration)
 By default jails will use the same physical interface as the TrueNAS host. If a service attempts to bind to port 80 or 443, it will either fail or render both the service and TrueNAS unavailable. 
 ### Flaws
 Depending on the service this may be ok, for example Home Assistant will bind to port 8123, leaving the 80 and 443 ports free from clashes for the TrueNAS web interface. You can then either connect to the service with the port, or use a reverse proxy such as [nginx](https://www.nginx.com/#).
 ### Setup
 No configuration is necessary
 
-## MAC VLAN Virtual Interface
+# MAC VLAN Virtual Interface
 Some services require the use of port 80 or 443, or would benefit from a separate IP. For these situations the easiest network configuration is the MAC VLAN configuration. This creates a virtual interface with its own separate randomly generated MAC address and IP.
 The default config uses DHCP by default, but can easily be set to a Static IP.
 ### Flaws
@@ -36,7 +35,7 @@ Gateway=192.168.X.X
 ```
 Then restart the network interface inside the jail `systemctl restart systemd-networkd` or restart the jail by running `jlmkr stop JAILNAME && jlmkr start JAILNAME` from the TrueNAS shell. Use `ifconfig` to verify the interface is up and has the correct IP.
 
-## Passthrough a TrueNAS Bridge Interface
+# Passthrough a TrueNAS Bridge Interface
 By creating a network bridge in the TrueNAS Network page you can bridge the incoming physical network interface to a virtual interface that can be passed to the jail. This type of interface has the benefits of a MAC VLAN interface without the flaws (host to jail networking). Once working the virtual interface can either be assigned a static IP or obtain one automatically via DHCP.
 ### Flaws
 This type of interface takes much longer to set up both in complexity and wait time as there is a current flaw in which HDCP can take between 10 seconds and a minute.
