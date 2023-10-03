@@ -36,7 +36,6 @@ Install common services
 `sudo apt install nano wget curl git`
 
 Set Static IP, see 
-
 `Networking`
 
 
