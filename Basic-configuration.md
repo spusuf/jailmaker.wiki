@@ -15,24 +15,23 @@ If you want the ability to run commands as root, add the user to the sudo group
 
 This WILL require a non-blank password, and any command run with sudo will be run as root not as the user. But it saves time compared to switching users to root to install/change things then switching back.
 
-Switch to user
+### Switch to user
 `su -l USERNAME`
 
 ### Put a password on Root
-
 While logged in as root run `passwd`
 
 # Common tweaks
-Update repository list 
+### Update repository list 
 `sudo apt update`
 
-Install common services 
+### Install common services 
 `sudo apt install nano wget curl git`
 
-Set Static IP, see 
-`Networking`
+### Set Static IP
+See `Networking`
 
-Install Docker
+### Install Docker
 ```
 apt install curl && cd /tmp && curl -fsSL https://get.docker.com -o get-docker.sh && sudo sh get-docker.sh && cd ~ && docker
 ```
